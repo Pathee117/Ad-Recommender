@@ -1,2 +1,10 @@
+# Python
 .venv/
 __pycache__/
+*.pyc
+
+# Mac stuff
+.DS_Store
+
+models/emotion/*.hdf5
+models/age_gender/*.caffemodel

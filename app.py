@@ -2,29 +2,13 @@ import cv2
 import numpy as np
 
 from emotion_model import classify_emotion_high_level
+from age_gender_model import classify_age_group_and_gender
 
 # Paths
 FACE_CASCADE_PATH = "cascades/haarcascade_frontalface_default.xml"
 
 # Load face cascade
 face_cascade = cv2.CascadeClassifier(FACE_CASCADE_PATH)
-
-def classify_age_group(face_img):
-    """
-    Placeholder: classify as kid/adult/old.
-    For now, always return 'adult'.
-    Later, we'll plug in a CNN model.
-    """
-    return "adult"
-
-def classify_gender(face_img):
-    """
-    Placeholder: male/female.
-    For now, always return 'male'.
-    """
-    return "male"
-
-
 
 def recommend_ad(age_group, gender, emotion):
     """
@@ -81,8 +65,7 @@ def main():
             face_roi_color = flipped_frame[y:y + h, x:x + w]
 
             # Classify attributes (placeholder for now)
-            age_group = classify_age_group(face_roi_color)
-            gender = classify_gender(face_roi_color)
+            age_group, gender = classify_age_group_and_gender(face_roi_color)
             emotion = classify_emotion_high_level(face_roi_color)
 
             # Recommend ad

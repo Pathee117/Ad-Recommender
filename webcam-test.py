@@ -1,10 +1,10 @@
 import cv2
 
 def main():
-    cap = find_camera()
+    cap = cv2.VideoCapture(0)  # 0 = default webcam
 
-    if not cap:
-        print("Cannot open webcam — check macOS camera permissions and ensure no other app is using it.")
+    if not cap.isOpened():
+        print("Cannot open webcam")
         return
 
     while True:
@@ -13,14 +13,15 @@ def main():
             print("Failed to grab frame")
             break
 
-        cv2.imshow("Webcam - Press q to quit", frame)
+        # Flip the frame horizontally
+        flipped_frame = cv2.flip(frame, 1)
+        cv2.imshow("Webcam - Press q to quit", flipped_frame)
 
-        if cv2.waitKey(1) & 0xFF == ord("q"):
+        if cv2.waitKey(1) & 0xFF == ord('q'):
             break
 
     cap.release()
     cv2.destroyAllWindows()
-
 
 if __name__ == "__main__":
     main()
